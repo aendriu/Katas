@@ -1,0 +1,26 @@
+package com.gildedrose;
+
+import java.util.List;
+
+public class GildedRose {
+    List<String> specialItems = List.of("Aged Brie", "Backstage passes to a TAFKAL80ETC concert", "Sulfuras, Hand of Ragnaros");
+	NormalItem[] items;
+
+    public GildedRose(NormalItem[] items) {
+        this.items = items;
+    }
+
+    /* ***** */
+    
+    public boolean expired(Item item) {
+    	return item.sellIn < 0;
+    }
+
+
+    /* ***** */
+    
+    public Item[] getItems() {
+		return items;
+	}
+    
+}

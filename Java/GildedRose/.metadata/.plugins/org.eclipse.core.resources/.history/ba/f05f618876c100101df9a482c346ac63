@@ -1,0 +1,25 @@
+package tests;
+
+import com.gildedrose.AgedBrie;
+import com.gildedrose.GildedRose;
+import com.gildedrose.Item;
+import com.gildedrose.Sulfuras;
+import com.gildedrose.Ticket;
+
+public class Avvio {
+	
+		public static void main(String[] args) {
+			Item i1 = new Item("Mela", 10, 20);
+			Item i2 = new AgedBrie(2, 0);
+			Item i3 = new Sulfuras(0, 80);
+			Item i4 = new Ticket(15, 20);
+
+			Item[] items = new Item[] { i1, i2, i3, i4 };
+			GildedRose gr = new GildedRose(items);
+					
+			/* ***** */ 
+			
+			Test.passNdaysLive(100, gr);
+			
+	}
+}

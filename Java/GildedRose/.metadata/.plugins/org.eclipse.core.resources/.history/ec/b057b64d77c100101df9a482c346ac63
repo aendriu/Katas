@@ -1,0 +1,17 @@
+package com.gildedrose;
+
+public class GildedRose {
+
+	NormalItem[] items;
+
+    public GildedRose(NormalItem[] items) {
+        this.items = items;
+    }
+
+    /* ***** */
+    
+    public Item[] getItems() {
+		return items;
+	}
+    
+}

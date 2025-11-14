@@ -1,0 +1,18 @@
+package com.gildedrose;
+
+import java.util.List;
+
+public class GildedRose {
+	NormalItem[] items;
+
+    public GildedRose(NormalItem[] items) {
+        this.items = items;
+    }
+
+    /* ***** */
+    
+    public Item[] getItems() {
+		return items;
+	}
+    
+}

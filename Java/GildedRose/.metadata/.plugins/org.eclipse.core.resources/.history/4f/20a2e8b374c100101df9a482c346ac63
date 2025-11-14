@@ -1,0 +1,23 @@
+package tests;
+
+import com.gildedrose.AgedBrie;
+import com.gildedrose.GildedRose;
+import com.gildedrose.Item;
+
+public class Avvio {
+	
+		public static void main(String[] args) {
+			Item i1 = new Item("Mela", 10, 20);
+			Item i2 = new AgedBrie(2, 0);
+			Item i3 = new Item("Sulfuras, Hand of Ragnaros", 0, 80);
+			Item i4 = new Item("Backstage passes to a TAFKAL80ETC concert", 15, 20);
+
+			Item[] items = new Item[] { i1, i2, i3, i4 };
+			GildedRose gr = new GildedRose(items);
+					
+			/* ***** */ 
+			
+			Test.passNdaysLive(100, gr);
+			
+	}
+}

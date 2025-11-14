@@ -1,0 +1,145 @@
+package com.gildedrose;
+
+public class GildedRose {
+    Item[] items;
+
+    public GildedRose(Item[] items) {
+        this.items = items;
+    }
+
+<<<<<<< HEAD
+=======
+    public void manageSpecialItem(Item item) {
+    	if(item.name.equals("Aged Brie")) {
+    		if(expired(item)) {
+    			item.quality+=2;
+    		} else {
+    			item.quality+=1;
+    		}
+    	} else {
+    		manageTicket(item);
+    	}
+    	item.quality = Math.min(item.quality, 50);
+    }
+    
+    /* ***** */
+    
+    public void manageTicket(Item item) {
+    	if(expired(item)) { 
+    		item.quality=0; 
+    		return;
+    	} else if (item.sellIn < 5) {
+    		item.quality+=2;
+    	} else if(item.sellIn >= 5 && item.sellIn < 10) {
+    		item.quality+=1;
+    	}
+    	item.quality+=1;
+    }
+    
+    /* ***** UTILS ***** */
+    
+    public boolean isNormal(String iname) {
+    	return !specialItems.contains(iname);
+    }
+    
+    /* ***** */
+    
+    public boolean expired(Item item) {
+    	return item.sellIn < 0;
+    }
+
+    /* ********** */
+    
+>>>>>>> 76b996f (moved all 'sellIn -= 1' to only one in 'manageItem(Item item)' function)
+    public void updateQuality() {
+        for (int i = 0; i < items.length; i++) {
+        	
+        	// [IN] --- SEZIONE ITEM NORMALE
+            if (!items[i].name.equals("Aged Brie")
+                    && !items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                if (items[i].quality > 0) {
+                    if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
+                    	// Primo decremento di qualità per gli item normali
+                        items[i].quality = items[i].quality - 1;
+                    }
+                }
+            // [OUT] --- SEZIONE ITEM NORMALE
+                       
+               
+            // [IN] --- SEZIONE QUALITA ITEM UNICI    
+            } else {
+                if (items[i].quality < 50) {
+                    items[i].quality = items[i].quality + 1;
+
+                    
+                    
+                    // [IN] --- SEZIONE BIGLIETTO
+                    if (items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                        if (items[i].sellIn < 11) {
+                        	// Primo aumento di qualità se mancano 10 giorni o meno
+                            if (items[i].quality < 50) {
+                                items[i].quality = items[i].quality + 1;
+                            }
+                        }
+
+                        if (items[i].sellIn < 6) {
+                        	// Secondo aumento di qualità se mancano 5 giorni o meno
+                            if (items[i].quality < 50) {
+                                items[i].quality = items[i].quality + 1;
+                            }
+                        }
+                    } 
+                    // [OUT] --- SEZIONE BIGLIETTO
+                
+                
+                }
+            }
+            // [OUT] --- SEZIONE QUALITA ITEM UNICI
+
+            // [IN] --- DECREMENTO SELLIN
+           
+            if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
+            	// Vale per tutti gli item tranne Sulfuras
+                items[i].sellIn = items[i].sellIn - 1;
+            }
+            
+            // [OUT] --- DECREMENTO SELLIN
+
+            // [IN] --- SEZIONE ITEM SCADUTI
+            if (items[i].sellIn < 0) {
+                if (!items[i].name.equals("Aged Brie")) {
+                    if (!items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
+                        if (items[i].quality > 0) {
+                            if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
+                            	/** ITEM NORMALE
+                            	 * decrementa di nuovo per gli item normali scaduti
+                            	 */
+                            	items[i].quality = items[i].quality - 1;
+                            }
+                        }
+                    } else {
+                    	/** BIGLIETTO SCADUTO
+                    	 * Qualità a 0 per i biglietti scaduti
+                    	 */
+                        items[i].quality = items[i].quality - items[i].quality;
+                    }
+                } else {
+                	/** AGED BRIE SCADUTO
+                	 * Incremento di nuovo per l'Aged Brie scaduto
+                	 */
+                    if (items[i].quality < 50) {
+                        items[i].quality = items[i].quality + 1;
+                    }
+                }
+            }
+            // [OUT] --- SEZIONE ITEM SCADUTI
+        }
+    }
+    
+    /* ***** */
+    
+    public Item[] getItems() {
+		return items;
+	}
+    
+}

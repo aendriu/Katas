@@ -1,0 +1,34 @@
+package com.gildedrose;
+
+public class AgedBrie extends NormalItem{
+		
+	/* **** */
+	
+	public AgedBrie(int sellIn, int quality) {
+		super("Aged Brie", sellIn, quality);
+	}
+	
+	/* ***** */
+	
+	public void passDay() {
+		extracted();
+	}
+
+	private void extracted() {
+		sellIn -= 1;
+		if(sellIn < 0) {
+			quality += 2;
+		} else {
+			quality += 1;
+		}
+		if(quality > 50) {
+			quality = 50;
+		}
+	}
+	
+	@Override
+    public boolean expired(Item item) {
+    	return item.sellIn < 0;
+    }
+
+}

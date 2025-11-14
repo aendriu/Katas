@@ -1,0 +1,26 @@
+package com.gildedrose;
+
+import java.util.List;
+
+public class GildedRose {
+	List<NormalItem> items;
+
+    public GildedRose(NormalItem[] items) {
+        this.items = items;
+    }
+
+    /* ***** */
+    
+    public Item[] getItems() {
+		return items;
+	}
+    
+    /* ***** */
+    
+    public void updateQuality() {
+		for (NormalItem item : items) {
+			item.passDay();
+		}
+	}
+    
+}

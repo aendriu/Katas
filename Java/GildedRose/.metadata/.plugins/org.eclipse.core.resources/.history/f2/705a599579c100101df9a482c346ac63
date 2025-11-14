@@ -1,0 +1,28 @@
+package tests;
+
+import java.util.List;
+
+import com.gildedrose.AgedBrie;
+import com.gildedrose.GildedRose;
+import com.gildedrose.Item;
+import com.gildedrose.NormalItem;
+import com.gildedrose.Sulfuras;
+import com.gildedrose.Ticket;
+
+public class Avvio {
+	
+		public static void main(String[] args) {
+			NormalItem i1 = new NormalItem("Mela", 10, 20);
+			NormalItem i2 = new AgedBrie(2, 0);
+			NormalItem i3 = new Sulfuras(0, 80);
+			NormalItem i4 = new Ticket(15, 20);
+
+			List<NormalItem> items = new List<NormalItem>.of(i1, i2, i3, i4);
+			GildedRose gr = new GildedRose(items);
+					
+			/* ***** */ 
+			
+			Test.passNdaysLive(100, gr);
+			
+	}
+}

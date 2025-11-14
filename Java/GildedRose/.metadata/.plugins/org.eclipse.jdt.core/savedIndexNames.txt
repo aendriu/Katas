@@ -1,0 +1,4 @@
+INDEX VERSION 1.134+/home/aendriu/Scrivania/Programs/Katas/GildedRose/.metadata/.plugins/org.eclipse.jdt.core
+696780326.index
+1795760266.index
+1865797976.index
